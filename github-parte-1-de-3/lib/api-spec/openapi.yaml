@@ -1,0 +1,1858 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Api",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/api"
+    }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "healthCheck",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getMe",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Profile"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/dashboard": {
+      "get": {
+        "operationId": "getDashboard",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Dashboard"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/employees": {
+      "get": {
+        "operationId": "listEmployees",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Employee"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createEmployee",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Employee"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployeeInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/employees/{id}": {
+      "put": {
+        "operationId": "updateEmployee",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Employee"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployeeInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schedules": {
+      "get": {
+        "operationId": "listSchedules",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Schedule"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createSchedule",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Schedule"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScheduleInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schedules/{id}": {
+      "get": {
+        "operationId": "getSchedule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteSchedule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Escala excluída com histórico preservado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schedules/{id}/actions": {
+      "post": {
+        "operationId": "actOnSchedule",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScheduleDetail"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScheduleAction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schedules/{id}/assignments": {
+      "post": {
+        "operationId": "createAssignment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssignmentInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/assignments/{id}": {
+      "delete": {
+        "operationId": "deleteAssignment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/occurrences": {
+      "get": {
+        "operationId": "listOccurrences",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Occurrence"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createOccurrence",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Occurrence"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OccurrenceInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/occurrences/{id}": {
+      "get": {
+        "operationId": "getOccurrence",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Occurrence"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateOccurrence",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Occurrence"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OccurrenceUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/occurrences/{id}/read": {
+      "post": {
+        "operationId": "markOccurrenceRead",
+        "parameters": [{"name":"id","in":"path","required":true,"schema":{"type":"integer"}}],
+        "responses": {"200":{"description":"Leitura registrada","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Message"}}}}}
+      }
+    },
+    "/notifications": {
+      "get": {
+        "operationId": "getNotifications",
+        "responses": {"200":{"description":"Avisos do usuário","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Notifications"}}}}}
+      }
+    },
+    "/config": {
+      "get": {
+        "operationId": "listConfig",
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ConfigRecord"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createConfig",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigRecord"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfigInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/config/{id}": {
+      "put": {
+        "operationId": "updateConfig",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigRecord"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfigInput"
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteConfig",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/access": {
+      "get": {
+        "operationId": "listAccess",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AccessRecord"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "inviteAccess",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRecord"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccessInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/access/{id}": {
+      "patch": {
+        "operationId": "updateAccess",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessRecord"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccessUpdate"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/audit": {
+      "get": {
+        "operationId": "listAudit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Audit"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/employees/export": {
+      "post": {
+        "operationId": "exportEmployees",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/occurrences/{id}/attachments": {
+      "get": {
+        "operationId": "listAttachments",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Attachment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "requestAttachment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UploadTicket"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AttachmentInput"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/attachments/{id}/confirm": {
+      "post": {
+        "operationId": "confirmAttachment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Attachment"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/attachments/{id}": {
+      "delete": {
+        "operationId": "deleteAttachment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Message"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/attachments/{id}/download": {
+      "get": {
+        "operationId": "downloadAttachment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sucesso",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HealthStatus": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "colaborador",
+              "rh",
+              "gestor",
+              "admin",
+              "pendente"
+            ]
+          },
+          "employeeId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sensitiveAccess": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "role",
+          "employeeId",
+          "sensitiveAccess",
+          "active"
+        ]
+      },
+      "EmployeeInput": {
+        "type": "object",
+        "properties": {
+          "sex": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "F",
+              "M",
+              null
+            ],
+            "description": "Sexo para o revezamento dominical (art. 386 CLT: mulheres folgam 1 domingo a cada 2)."
+          },
+          "fixedShiftId": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 150
+          },
+          "jobTitle": {
+            "type": "string"
+          },
+          "sector": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "boolean"
+          },
+          "eligible": {
+            "type": "boolean"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "contractType": {
+            "type": "string"
+          },
+          "contractConfirmed": {
+            "type": "boolean"
+          },
+          "weeklyHours": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "dailyHours": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "breakMinutes": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "availableDays": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "jobTitle",
+          "sector",
+          "owner",
+          "eligible",
+          "active",
+          "contractType",
+          "contractConfirmed",
+          "weeklyHours",
+          "dailyHours",
+          "breakMinutes",
+          "availableDays",
+          "skills"
+        ]
+      },
+      "Employee": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/EmployeeInput"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          }
+        ]
+      },
+      "ScheduleInput": {
+        "type": "object",
+        "properties": {
+          "holidays": {
+            "type": "array",
+            "maxItems": 62,
+            "items": {
+              "type": "string"
+            }
+          },
+          "title": {
+            "type": "string"
+          },
+          "startDate": {
+            "type": "string"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "fixo",
+              "rotativo"
+            ]
+          }
+        },
+        "required": [
+          "title",
+          "startDate",
+          "endDate",
+          "model"
+        ]
+      },
+      "Schedule": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ScheduleInput"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "status": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              },
+              "createdAt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "status",
+              "version",
+              "createdAt"
+            ]
+          }
+        ]
+      },
+      "AssignmentInput": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "integer"
+          },
+          "date": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          },
+          "end": {
+            "type": "string"
+          },
+          "breakStart": {
+            "type": "string"
+          },
+          "breakMinutes": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 240
+          },
+          "sector": {
+            "type": "string"
+          },
+          "jobTitle": {
+            "type": "string"
+          },
+          "shift": {
+            "type": "string"
+          },
+          "dayOff": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "description": "Motivo do dia sem trabalho: folga, domingo, feriado_fechado, setor_fechado, indisponivel."
+          }
+        },
+        "required": [
+          "employeeId",
+          "date",
+          "start",
+          "end",
+          "breakStart",
+          "breakMinutes",
+          "sector",
+          "jobTitle",
+          "shift",
+          "dayOff"
+        ]
+      },
+      "Assignment": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AssignmentInput"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "employeeName": {
+                "type": "string"
+              },
+              "scheduleId": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "employeeName",
+              "scheduleId"
+            ]
+          }
+        ]
+      },
+      "Alert": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "employeeId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "date": {
+            "type": "string"
+          },
+          "blocking": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "employeeId",
+          "date",
+          "blocking"
+        ]
+      },
+      "ScheduleDetail": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Schedule"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "assignments": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Assignment"
+                }
+              },
+              "alerts": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Alert"
+                }
+              },
+              "versions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              },
+              "specialDays": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SpecialDay"
+                }
+              }
+            },
+            "required": [
+              "assignments",
+              "alerts",
+              "versions",
+              "specialDays"
+            ]
+          }
+        ]
+      },
+      "ScheduleAction": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "review",
+              "publish",
+              "generate",
+              "set_holidays"
+            ]
+          },
+          "justification": {
+            "type": "string"
+          },
+          "holidays": {
+            "type": "array",
+            "maxItems": 62,
+            "items": {
+              "type": "string"
+            }
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "restDays": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6
+            },
+            "maxItems": 2
+          },
+          "shift": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "action"
+        ]
+      },
+      "OccurrenceInput": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "shift": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ausencia",
+              "alteracao_escala"
+            ]
+          },
+          "justification": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "date",
+          "shift",
+          "kind",
+          "justification"
+        ]
+      },
+      "Occurrence": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/OccurrenceInput"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "employeeId": {
+                "type": "integer"
+              },
+              "employeeName": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "response": {
+                "type": "string"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "history": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            },
+            "required": [
+              "id",
+              "employeeId",
+              "employeeName",
+              "status",
+              "response",
+              "createdAt",
+              "history"
+            ]
+          }
+        ]
+      },
+      "Notifications": {
+        "type":"object",
+        "properties":{
+          "unreadOccurrences":{"type":"integer"},
+          "unreadOccurrenceIds":{"type":"array","items":{"type":"integer"}},
+          "scheduleAlerts":{"type":"array","items":{"$ref":"#/components/schemas/ScheduleNotice"}}
+        },
+        "required":["unreadOccurrences","unreadOccurrenceIds","scheduleAlerts"]
+      },
+      "ScheduleNotice": {
+        "type":"object",
+        "properties":{
+          "severity":{"type":"string","enum":["grave","medio"]},
+          "startDate":{"type":"string"},
+          "endDate":{"type":"string"},
+          "message":{"type":"string"}
+        },
+        "required":["severity","startDate","endDate","message"]
+      },
+      "OccurrenceUpdate": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "enviada",
+              "em_analise",
+              "aprovada",
+              "recusada",
+              "informacao_adicional"
+            ]
+          },
+          "response": {
+            "type": "string",
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "status",
+          "response"
+        ]
+      },
+      "ConfigInput": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sector",
+              "job",
+              "shift",
+              "coverage",
+              "rule",
+              "revenue",
+              "cost",
+              "company",
+              "holiday"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "data": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "kind",
+          "name",
+          "data"
+        ]
+      },
+      "ConfigRecord": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ConfigInput"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "version": {
+                "type": "integer"
+              },
+              "createdAt": {
+                "type": "string"
+              },
+              "createdBy": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "version",
+              "createdAt",
+              "createdBy"
+            ]
+          }
+        ]
+      },
+      "AccessInput": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "colaborador",
+              "rh",
+              "gestor",
+              "admin"
+            ]
+          },
+          "employeeId": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sensitiveAccess": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "email",
+          "role",
+          "employeeId",
+          "sensitiveAccess"
+        ]
+      },
+      "AccessRecord": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AccessInput"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "active": {
+                "type": "boolean"
+              },
+              "userId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "active",
+              "userId",
+              "status"
+            ]
+          }
+        ]
+      },
+      "AccessUpdate": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "colaborador",
+              "rh",
+              "gestor",
+              "admin"
+            ]
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "sensitiveAccess": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "role",
+          "active",
+          "sensitiveAccess"
+        ]
+      },
+      "Audit": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "entity": {
+            "type": "string"
+          },
+          "recordId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "actor",
+          "action",
+          "entity",
+          "recordId",
+          "createdAt"
+        ]
+      },
+      "Dashboard": {
+        "type": "object",
+        "properties": {
+          "employeeCount": {
+            "type": "number"
+          },
+          "eligibleCount": {
+            "type": "number"
+          },
+          "ownerCount": {
+            "type": "number"
+          },
+          "scheduleCount": {
+            "type": "number"
+          },
+          "scheduledToday": {
+            "type": "number"
+          },
+          "plannedHours": {
+            "type": "number"
+          },
+          "pendingOccurrences": {
+            "type": "number"
+          },
+          "occurrenceCounts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "sectors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "count": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "name",
+                "count"
+              ]
+            }
+          },
+          "coverage": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "date": {
+                  "type": "string"
+                },
+                "sector": {
+                  "type": "string"
+                },
+                "start": {
+                  "type": "string"
+                },
+                "end": {
+                  "type": "string"
+                },
+                "planned": {
+                  "type": "number"
+                },
+                "minimum": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "date",
+                "sector",
+                "start",
+                "end",
+                "planned",
+                "minimum"
+              ]
+            }
+          },
+          "revenue": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "personnelCost": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "costRatio": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "costTarget": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "alerts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Alert"
+            }
+          },
+          "recentActivity": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Audit"
+            }
+          }
+        },
+        "required": [
+          "employeeCount",
+          "eligibleCount",
+          "ownerCount",
+          "scheduleCount",
+          "scheduledToday",
+          "plannedHours",
+          "pendingOccurrences",
+          "occurrenceCounts",
+          "sectors",
+          "coverage",
+          "revenue",
+          "personnelCost",
+          "costRatio",
+          "costTarget",
+          "alerts",
+          "recentActivity"
+        ]
+      },
+      "Message": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "message"
+        ]
+      },
+      "ExportResult": {
+        "type": "object",
+        "properties": {
+          "filename": {
+            "type": "string"
+          },
+          "csv": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "filename",
+          "csv"
+        ]
+      },
+      "AttachmentInput": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5242880
+          }
+        },
+        "required": [
+          "name",
+          "contentType",
+          "size"
+        ]
+      },
+      "UploadTicket": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "uploadURL": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "uploadURL"
+        ]
+      },
+      "Attachment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "expiresAt"
+        ]
+      },
+      "SpecialDay": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "domingo",
+              "nacional",
+              "cadastrado",
+              "escala"
+            ]
+          },
+          "closed": {
+            "type": "boolean",
+            "description": "Feriado sem expediente (loja fechada); conta como folga semanal."
+          }
+        },
+        "required": [
+          "closed",
+          "date",
+          "name",
+          "source"
+        ]
+      }
+    }
+  }
+}
